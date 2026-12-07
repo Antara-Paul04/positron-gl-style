@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ente map style</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  html,body{margin:0;height:100%;font-family:Inter,-apple-system,system-ui,sans-serif}
+  #map{position:absolute;inset:0}
+  .bar{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2;
+       background:rgba(255,255,255,.92);border-radius:10px;padding:6px;
+       box-shadow:0 2px 10px rgba(0,0,0,.12);align-items:center}
+  .bar button,.bar a{font:500 13px Inter,system-ui,sans-serif;border:0;border-radius:6px;
+       padding:6px 10px;background:transparent;color:#000;cursor:pointer;text-decoration:none}
+  .bar button.on{background:#000;color:#fff}
+  .bar a{color:#1db954}
+  .bar .sep{width:1px;height:18px;background:rgba(0,0,0,.12)}
+  .places{position:absolute;bottom:28px;left:12px;display:flex;gap:6px;z-index:2}
+  .places button{font:500 12px Inter,system-ui,sans-serif;border:0;border-radius:999px;
+       padding:6px 10px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="bar">
+  <button id="light" class="on">Light</button>
+  <button id="dark">Dark</button>
+  <button id="base">Positron (base)</button>
+  <span class="sep"></span>
+  <a id="edit" target="_blank" rel="noopener">Edit in Maputnik ↗</a>
+</div>
+<div class="places">
+  <button data-c="88.3639,22.5726,12.2">Kolkata</button>
+  <button data-c="73.8278,15.4909,11">Goa</button>
+  <button data-c="77.5946,12.9716,12">Bengaluru</button>
+  <button data-c="-0.1276,51.5072,12">London</button>
+  <button data-c="139.767,35.681,12">Tokyo</button>
+  <button data-c="78,22,4">India</button>
+</div>
+<script>
+  const origin = location.origin;
+  const styles = {light:"ente-light.json", dark:"ente-dark.json", base:"positron.json"};
+  const map = new maplibregl.Map({container:"map", style:origin+"/"+styles.light, hash:true});
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
+  const edit = document.getElementById("edit");
+  function pick(k){
+    for (const id in styles) document.getElementById(id).classList.toggle("on", id===k);
+    const c = map.getCenter(), z = map.getZoom();
+    map.setStyle(origin+"/"+styles[k]);
+    map.once("styledata", ()=>{ map.jumpTo({center:c, zoom:z}); });
+    edit.href = "https://maplibre.org/maputnik/?style=" + encodeURIComponent(origin+"/"+styles[k]);
+  }
+  for (const id in styles) document.getElementById(id).onclick = ()=>pick(id);
+  edit.href = "https://maplibre.org/maputnik/?style=" + encodeURIComponent(origin+"/"+styles.light);
+  document.querySelectorAll(".places button").forEach(b=>{
+    b.onclick = ()=>{ const [lng,lat,z] = b.dataset.c.split(",").map(Number); map.flyTo({center:[lng,lat], zoom:z}); };
+  });
+</script>
+</body>
+</html>
