@@ -2,7 +2,7 @@
 
 This repository is a fork of
 [openmaptiles/positron-gl-style](https://github.com/openmaptiles/positron-gl-style).
-The original files (`style.json`, `icons/`, `LICENSE.md`) are unchanged. `README.md` has one section added at the top that points to this fork's variants.
+The original files (`style.json`, `icons/`, `LICENSE.md`) are unchanged. `README.md` has one section added at the top that points to this fork's variants. Part of its editing instructions was removed.
 
 ## What was added
 

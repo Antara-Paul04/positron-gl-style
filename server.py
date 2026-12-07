@@ -1,6 +1,5 @@
-"""Serves this folder on http://localhost:8766 with permissive CORS headers,
-so the hosted Maputnik editor (https://maplibre.org/maputnik/) can load the
-style files from your machine.   Run:  python3 server.py
+"""Serves this folder on http://localhost:8766 for the preview page.
+Run:  python3 server.py
 """
 import http.server, os, sys
 
