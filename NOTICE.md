@@ -2,7 +2,7 @@
 
 This repository is a fork of
 [openmaptiles/positron-gl-style](https://github.com/openmaptiles/positron-gl-style).
-The original files (`style.json`, `icons/`, `README.md`, `LICENSE.md`) are unchanged.
+The original files (`style.json`, `icons/`, `LICENSE.md`) are unchanged. `README.md` has one section added at the top that points to this fork's variants.
 
 ## What was added
 
@@ -12,6 +12,7 @@ The original files (`style.json`, `icons/`, `README.md`, `LICENSE.md`) are uncha
 | `ente-light.json`, `ente-dark.json` | **Modified versions** of `positron.json`. Only colours, text halo width and the starting position were changed. Layers, filters and zoom rules are as in the original. |
 | `make_styles.py` | Script that produces the two modified styles from `positron.json`. |
 | `index.html`, `server.py` | A local preview page and a small local file server. |
+| `previews/` | Screenshots of the two modified styles. Map data © OpenStreetMap contributors, © OpenMapTiles. |
 
 ## Licences that apply to the modified styles
 

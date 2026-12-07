@@ -1,5 +1,16 @@
 # Positron
 
+## Ente variants (this fork)
+
+This fork adds two recoloured versions of the style, `ente-light.json` and `ente-dark.json`.
+Credits, licences and what changed are in [NOTICE.md](NOTICE.md). The original README continues below.
+
+| Light | Dark |
+| --- | --- |
+| ![Ente light style, Kolkata](previews/kolkata-light.jpg) | ![Ente dark style, Kolkata](previews/kolkata-dark.jpg) |
+
+---
+
 A GL JS basemap style useful for data visualizations. The cartography is based on the
 [CartoDB Positron Basemap](https://github.com/CartoDB/CartoDB-basemaps) and it is using the vector tile
 schema of [OpenMapTiles](https://github.com/openmaptiles/openmaptiles).
